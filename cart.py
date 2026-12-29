@@ -6,6 +6,9 @@ def cart_total(items, coupon=None):
         return 0.00
     subtotal = 0
     for item in items:
+        qty = item["qty"]
+        if not isinstance(qty, int) or qty <= 0 or item["price"] < 0:
+            raise ValueError("invalid quantity or price")
         subtotal += item["price"] * item["qty"]
 
     if subtotal >= 100:
