@@ -1,0 +1,15 @@
+def cart_total(items, coupon=None):
+    """items: list of dicts like {"price": 10.0, "qty": 2}"""
+    subtotal = 0
+    for item in items:
+        subtotal += item["price"] * item["qty"]
+
+    if subtotal > 100:
+        subtotal = subtotal * 0.90
+
+    if coupon == "SAVE20":
+        subtotal = subtotal - 20
+
+    shipping = 0 if subtotal > 50 else 5
+
+    return round(subtotal + shipping, 2)
