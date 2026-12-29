@@ -4,7 +4,7 @@ def cart_total(items, coupon=None):
     for item in items:
         subtotal += item["price"] * item["qty"]
 
-    if subtotal > 100:
+    if subtotal >= 100:
         subtotal = subtotal * 0.90
 
     if coupon == "SAVE20":
