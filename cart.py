@@ -12,6 +12,6 @@ def cart_total(items, coupon=None):
     if coupon and coupon.upper() == "SAVE20" and subtotal >= 50:
         subtotal = subtotal - 20
 
-    shipping = 0 if subtotal > 50 else 5
+    shipping = 0 if subtotal >= 50 else 5
 
     return round(subtotal + shipping, 2)
