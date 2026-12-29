@@ -48,3 +48,9 @@ def test_total(pairs, coupon, expected):
 def test_value_error(pairs, coupon):
     with pytest.raises(ValueError):
         cart_total(items(*pairs), coupon=coupon)
+
+
+def test_float_boundaries():
+    assert cart_total(items((30.90, 1), (33.30, 1), (35.80, 1))) == 90.00
+    assert cart_total(items((0.05, 1), (33.30, 1), (16.65, 1))) == 50.00
+    assert cart_total(items((28.74, 1), (33.30, 1), (7.96, 1)), "SAVE20") == 50.00
