@@ -1,5 +1,7 @@
 def cart_total(items, coupon=None):
     """items: list of dicts like {"price": 10.0, "qty": 2}"""
+    if coupon and coupon.upper() != "SAVE20":
+        raise ValueError("unknown coupon")
     subtotal = 0
     for item in items:
         subtotal += item["price"] * item["qty"]
