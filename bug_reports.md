@@ -16,3 +16,5 @@
 
 | 7 | Invalid quantity or price accepted | R2 | cart\_total(\[{"price":10,"qty":-1}]) | ValueError | -5.00 | High |
 
+| 8 | No discount when items add up to exactly 100 | R3 | prices 30.90, 33.30, 35.80, qty 1 each | 90.00 | 100.00 | High |
+
